@@ -1,0 +1,45 @@
+<div class="container mt-5">
+    <div class="card shadow rounded-4 border-0">
+        <div class="card-body p-5">
+            <form #myForm="ngForm" (ngSubmit)="newApply(myForm)">
+                <h2 class="text-center text-primary mb-4">Apply Loan</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <input class="form-control mb-3" name="name" [(ngModel)]="newData.name" placeholder="Full Name">
+                    </div>
+                
+                    <div class="col-md-6">
+                        <input class="form-control mb-3" name="email" [(ngModel)]="newData.email" placeholder="Email">
+                    </div>
+                
+                    <div class="col-md-6">
+                        <input class="form-control mb-3" name="panNo" [(ngModel)]="newData.panNo" maxlength="10" placeholder="PAN Number">
+                    </div>
+                
+                    <div class="col-md-6">
+                        <input class="form-control mb-3" name="aadharNo" [(ngModel)]="newData.aadharNo" maxlength="12" placeholder="Aadhar Number">
+                    </div>
+                
+                    <div class="col-md-6">
+                        <select class="form-control mb-3" name="loanType" [(ngModel)]="newData.loanType">
+                            <option selected>Select Loan Type</option>
+                            <option value="home loan">Home Loan</option>
+                            <option value="car loan">Car Loan</option>
+                            <option value="bike loan">Bike Loan</option>
+                            <option value="percenal loan">Percenal Loan</option>
+                            <option value="business loan">Business Loan</option>
+                            <option value="education loan">Education Loan</option>
+                        </select>
+                    </div>
+                
+                    <div class="col-md-6">
+                        <input class="form-control mb-3" name="amount" [(ngModel)]="newData.amount" placeholder="Loan Amount">
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary w-100" type="submit">Submit Application</button>
+            </form>
+        </div>
+    </div>
+</div>

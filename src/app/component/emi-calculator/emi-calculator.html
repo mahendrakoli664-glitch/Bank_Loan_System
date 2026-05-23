@@ -1,0 +1,19 @@
+<div class="container mt-5">
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-body p-5">
+            <form (ngSubmit)="calculateEmi()">
+                <h2 class="text-center text-info mb-4">EMI Calculator</h2>
+                
+                <input class="form-control mb-3" type="number" name="amount" [(ngModel)]="amount" placeholder="Loan Amount">
+                <input class="form-control mb-3" type="number" name="rate" [(ngModel)]="rate" placeholder="Interest Rate">
+                <input class="form-control mb-3" type="number" name="months" [(ngModel)]="months" placeholder="Years">
+                
+                <button class="btn btn-info w-100" type="submit">Calculate</button>
+            </form>
+
+            <div *ngIf="showMsg" class="alert alert-success mt-4 text-center">
+                Monthly EMI: ₹{{emi | number:'1.2-2'}}
+            </div>
+        </div>
+    </div>
+</div>

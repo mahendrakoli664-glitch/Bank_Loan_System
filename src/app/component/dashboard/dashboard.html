@@ -1,0 +1,130 @@
+<div class="container mt-5">
+
+    <!-- Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Loan Dashboard</h2>
+        <button class="btn btn-primary" routerLink="/apply-loan">+ Apply New Loan</button>
+    </div>
+
+    <!-- Cards -->
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-3">
+            <div class="card bg-primary text-white shadow border-0 rounded-4">
+                <div class="card-body text-center">
+                    <h3>{{TotalLoans}}</h3>
+                    <p>Total Loans</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-success text-white shadow border-0 rounded-4">
+                <div class="card-body text-center">
+                    <h3>{{Approved}}</h3>
+                    <p>Approved</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-warning text-white shadow border-0 rounded-4">
+                <div class="card-body text-center">
+                    <h3>{{Pending}}</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-danger text-white shadow border-0 rounded-4">
+                <div class="card-body text-center">
+                    <h3>{{Rejected}}</h3>
+                    <p>Rejected</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Loan Overview -->
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-8">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-body">
+                    <h5 class="mb-4">Recent Applications</h5>
+
+                    <table class="table table-hover">
+                        <thead class="table-light text-center">
+                            <tr>
+                                <th>ID</th>
+                                <th>Loan Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="text-center">
+                            <tr *ngFor="let loans of allLoans; let i = index">
+                                <td>#{{i + 1}}</td>
+                                <td>{{loans.loanType}}</td>
+                                <td>₹{{loans.amount}}</td>
+                                <td><span class="badge" [style.background]="loans.status === 'Approved' ? 'green' : loans.status === 'Pending' ? 'rgb(255, 213, 0)' : 'red'">{{loans.status}}</span></td>
+                                <td>
+                                    <button class="btn btn-warning me-2" (click)="editLoan(loans._id)">Edit</button>
+                                    <button class="btn btn-danger" (click)="rejectLoan(loans._id)">Reject</button>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Quick Actions -->
+        <div class="col-md-4">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-body">
+                    <h5 class="mb-4">Quick Actions</h5>
+
+                    <button class="btn btn-primary w-100 mb-3" routerLink="/apply-loan">
+                        Apply Loan
+                    </button>
+
+                    <button class="btn btn-success w-100 mb-3" routerLink="/emi">
+                        EMI Calculator
+                    </button>
+
+                    <button class="btn btn-warning w-100 mb-3" routerLink="/status">
+                        Track Status
+                    </button>
+
+                    <button class="btn btn-info w-100" routerLink="/profile">
+                        Update Profile
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Notifications -->
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-body">
+            <h5 class="mb-3">Recent Notifications</h5>
+
+            <div *ngFor="let msg of notification"
+                class="alert alert-info">
+                {{msg}}
+            </div>
+
+        </div>
+    </div>
+
+</div>

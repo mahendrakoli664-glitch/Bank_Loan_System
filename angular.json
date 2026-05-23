@@ -21,12 +21,18 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+ "input": "public"
               }
             ],
             "styles": [
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
+              "src/material-theme.scss",
               "src/styles.css"
-            ]
+            ],
+            "scripts": [
+              "node_modules/bootstrap/dist/js/bootstrap.bundle.js"
+            ],
+            "polyfills": ["@angular/localize/init"]
           },
           "configurations": {
             "production": {

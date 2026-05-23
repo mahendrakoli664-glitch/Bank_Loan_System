@@ -1,0 +1,31 @@
+<div class="container mt-5">
+    <div class="card shadow rounded-4">
+        <div class="card-body">
+            <h2 class="mb-4">Loan Status</h2>
+
+            <table class="table table-bordered">
+                <thead class="table-primary">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Loan Type</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr *ngFor="let list of loanStatus; let i = index">
+                        <td>{{i + 1}}</td>
+                        <td>{{list.name}}</td>
+                        <td>{{list.loanType}}</td>
+                        <td>₹{{list.amount}}</td>
+                        <td><span class="badge" [style.background]="list.status === 'Approved' ? 'green' : list.status === 'Pending' ? 'rgb(255, 213, 0)' : 'red'">{{list.status}}</span></td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
